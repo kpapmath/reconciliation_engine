@@ -1,0 +1,129 @@
+========================================================================
+  BROKER TRADES RECONCILIATION ENGINE — RUN REPORT
+  Generated : 2026-04-24 09:28:11
+========================================================================
+[PROCESSED]  trade   9779  ←→  confirmation  85290  |  MICROSOFT    USD   686.35 x    25  |  trader=Donald Duck  broker=Golden Goose Trading
+[AMBIGUOUS     ]  confirmation  19012  |  TESLA        USD   245.70 x   100
+             ↳  Confirmation 19012 (TESLA) matches MULTIPLE internal trades: [3961, 2688]. This may indicate duplicate trade bookings. Operations should identify the correct trade and cancel the duplicate.
+[PROCESSED]  trade   4517  ←→  confirmation  68829  |  MICROSOFT    USD   145.10 x   200  |  trader=Peter Pan  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   3961  |  TESLA        USD   245.70 x   100  |  trader=Donald Duck  broker=Golden Goose Trading
+             ↳  Trade 3961 (TESLA, USD 245.7 x 100, trader=Donald Duck, broker=Golden Goose Trading) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-02 13:39:06. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Golden Goose Trading to obtain confirmation.
+[SLA_BREACH ]  trade   2688  |  TESLA        USD   245.70 x   100  |  trader=Donald Duck  broker=Golden Goose Trading
+             ↳  Trade 2688 (TESLA, USD 245.7 x 100, trader=Donald Duck, broker=Golden Goose Trading) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-02 13:39:06. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Golden Goose Trading to obtain confirmation.
+[SLA_BREACH_CONF]  confirmation  19012  |  TESLA        USD   245.70 x   100  |  trader=Donald Duck  broker=Golden Goose Trading
+             ↳  Confirmation 19012 (TESLA, USD 245.7 x 100, trader=Donald Duck, broker=Golden Goose Trading) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Donald Duck that the trade was booked.
+[PROCESSED]  trade   2013  ←→  confirmation  15138  |  AMAZON       USD    90.94 x    20  |  trader=Donald Duck  broker=Lazy Panda Securities
+[SLA_BREACH ]  trade   4078  |  NVIDIA       USD   129.45 x    75  |  trader=Peter Pan  broker=Lazy Panda Securities
+             ↳  Trade 4078 (NVIDIA, USD 129.45 x 75, trader=Peter Pan, broker=Lazy Panda Securities) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-02 16:47:00. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Lazy Panda Securities to obtain confirmation.
+[PROCESSED]  trade   4078  ←→  confirmation  22267  |  NVIDIA       USD   129.45 x    75  |  trader=Peter Pan  broker=Lazy Panda Securities
+[PROCESSED]  trade   3028  ←→  confirmation  74089  |  APPLE        USD   120.99 x   150  |  trader=Elsa Snow  broker=Lazy Panda Securities
+[PROCESSED]  trade   1614  ←→  confirmation  47740  |  NETFLIX      USD   119.35 x    50  |  trader=Peter Pan  broker=Lazy Panda Securities
+[PROCESSED]  trade   2408  ←→  confirmation  89817  |  TESLA        USD   691.63 x    20  |  trader=Elsa Snow  broker=Moonshot Capital
+[PROCESSED]  trade   8104  ←→  confirmation  19594  |  ASML         EUR   457.00 x    20  |  trader=Donald Duck  broker=Moonshot Capital
+[SLA_BREACH_CONF]  confirmation  45381  |  APPLE        USD   188.32 x    40  |  trader=Simba King  broker=Moonshot Capital
+             ↳  Confirmation 45381 (APPLE, USD 188.32 x 40, trader=Simba King, broker=Moonshot Capital) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Simba King that the trade was booked.
+[PROCESSED]  trade   7101  ←→  confirmation  45381  |  APPLE        USD   188.32 x    40  |  trader=Simba King  broker=Moonshot Capital
+[PROCESSED]  trade   4943  ←→  confirmation  64804  |  NVIDIA       USD   206.49 x   150  |  trader=Mickey Mouse  broker=Big Dreams Brokers
+[SLA_BREACH ]  trade   6054  |  ASML         EUR   712.50 x    50  |  trader=Mickey Mouse  broker=Big Dreams Brokers
+             ↳  Trade 6054 (ASML, EUR 712.5 x 50, trader=Mickey Mouse, broker=Big Dreams Brokers) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-03 14:20:15. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Big Dreams Brokers to obtain confirmation.
+[PROCESSED]  trade   7851  ←→  confirmation  25475  |  MICROSOFT    USD   178.07 x    20  |  trader=Elsa Snow  broker=Lazy Panda Securities
+[PROCESSED]  trade   1968  ←→  confirmation  29920  |  ASML         USD   122.39 x    50  |  trader=Donald Duck  broker=Lazy Panda Securities
+[PROCESSED]  trade   1950  ←→  confirmation  74895  |  MICROSOFT    USD   145.88 x    25  |  trader=Peter Pan  broker=Moonshot Capital
+[PROCESSED]  trade   2486  ←→  confirmation  31621  |  NVIDIA       USD   101.96 x   200  |  trader=Elsa Snow  broker=Lazy Panda Securities
+[PROCESSED]  trade   4657  ←→  confirmation  65272  |  NETFLIX      USD   313.37 x    75  |  trader=Simba King  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   2596  |  AMAZON       USD   177.15 x    25  |  trader=Elsa Snow  broker=Big Dreams Brokers
+             ↳  Trade 2596 (AMAZON, USD 177.15 x 25, trader=Elsa Snow, broker=Big Dreams Brokers) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-04 15:32:05. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Big Dreams Brokers to obtain confirmation.
+[SLA_BREACH_CONF]  confirmation  72141  |  AMAZON       USD   177.15 x    25  |  trader=Elsa Snow  broker=Big Dreams Brokers
+             ↳  Confirmation 72141 (AMAZON, USD 177.15 x 25, trader=Elsa Snow, broker=Big Dreams Brokers) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Elsa Snow that the trade was booked.
+[SLA_BREACH_CONF]  confirmation  69795  |  NETFLIX      USD   411.10 x    77  |  trader=Elsa Snow  broker=Moonshot Capital
+             ↳  Confirmation 69795 (NETFLIX, USD 411.1 x 77, trader=Elsa Snow, broker=Moonshot Capital) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Elsa Snow that the trade was booked.
+[PROCESSED]  trade   3363  ←→  confirmation  87905  |  APPLE        USD   203.50 x    50  |  trader=Mickey Mouse  broker=Lazy Panda Securities
+[SLA_BREACH ]  trade   9974  |  MICROSOFT    USD   402.60 x    20  |  trader=Mickey Mouse  broker=Big Dreams Brokers
+             ↳  Trade 9974 (MICROSOFT, USD 402.6 x 20, trader=Mickey Mouse, broker=Big Dreams Brokers) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-04 18:41:02. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Big Dreams Brokers to obtain confirmation.
+[SLA_BREACH_CONF]  confirmation  97051  |  MICROSOFT    USD   402.60 x    20  |  trader=Mickey Mouse  broker=Golden Goose Trading
+             ↳  Confirmation 97051 (MICROSOFT, USD 402.6 x 20, trader=Mickey Mouse, broker=Golden Goose Trading) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Mickey Mouse that the trade was booked.
+[PROCESSED]  trade   4622  ←→  confirmation  83148  |  ASML         EUR   118.32 x    20  |  trader=Elsa Snow  broker=Moonshot Capital
+[PROCESSED]  trade   2186  ←→  confirmation  20728  |  APPLE        USD   105.21 x   100  |  trader=Mickey Mouse  broker=Golden Goose Trading
+[PROCESSED]  trade   3471  ←→  confirmation  42561  |  AMAZON       USD   121.67 x   150  |  trader=Peter Pan  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   2028  |  META         USD   533.20 x    15  |  trader=Donald Duck  broker=Lazy Panda Securities
+             ↳  Trade 2028 (META, USD 533.2 x 15, trader=Donald Duck, broker=Lazy Panda Securities) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-05 12:20:05. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Lazy Panda Securities to obtain confirmation.
+[PROCESSED]  trade   3181  ←→  confirmation  51123  |  NETFLIX      USD   457.51 x    75  |  trader=Donald Duck  broker=Moonshot Capital
+[SLA_BREACH_CONF]  confirmation  18519  |  META         USD   533.20 x    15  |  trader=Donlad Duck  broker=Lazy Panda Securities
+             ↳  Confirmation 18519 (META, USD 533.2 x 15, trader=Donlad Duck, broker=Lazy Panda Securities) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Donlad Duck that the trade was booked.
+[PROCESSED]  trade   7468  ←→  confirmation  33562  |  APPLE        USD   142.27 x   200  |  trader=Elsa Snow  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   1976  |  NVIDIA       USD   131.80 x   150  |  trader=Peter Pan  broker=Moonshot Capital
+             ↳  Trade 1976 (NVIDIA, USD 131.8 x 150, trader=Peter Pan, broker=Moonshot Capital) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-05 15:27:01. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Moonshot Capital to obtain confirmation.
+[PROCESSED]  trade   9313  ←→  confirmation  55020  |  NETFLIX      USD   175.96 x   200  |  trader=Peter Pan  broker=Golden Goose Trading
+[SLA_BREACH_CONF]  confirmation  17952  |  NVDA         USD   131.80 x   150  |  trader=Peter Pan  broker=Moonshot Capital
+             ↳  Confirmation 17952 (NVDA, USD 131.8 x 150, trader=Peter Pan, broker=Moonshot Capital) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Peter Pan that the trade was booked.
+[PROCESSED]  trade   7955  ←→  confirmation  54833  |  APPLE        USD   309.97 x    15  |  trader=Peter Pan  broker=Golden Goose Trading
+[PROCESSED]  trade   1791  ←→  confirmation  41994  |  TESLA        USD   458.20 x    10  |  trader=Simba King  broker=Lazy Panda Securities
+[PROCESSED]  trade   7867  ←→  confirmation  55898  |  AMAZON       USD    88.26 x    20  |  trader=Peter Pan  broker=Big Dreams Brokers
+[PROCESSED]  trade   6991  ←→  confirmation  78838  |  MICROSOFT    USD   120.89 x    10  |  trader=Mickey Mouse  broker=Golden Goose Trading
+[DATA_QUALITY_ERROR]  Confirmation 50580 has created_at (2026-03-07 11:03:00) after inserted_at (2026-03-06 11:50:00). This indicates a data quality issue. Records cannot be logged before they are created.
+[SLA_BREACH ]  trade   4374  |  TESLA        USD   251.10 x    50  |  trader=Simba King  broker=Golden Goose Trading
+             ↳  Trade 4374 (TESLA, USD 251.1 x 50, trader=Simba King, broker=Golden Goose Trading) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-06 14:12:04. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Golden Goose Trading to obtain confirmation.
+[DATA_QUALITY_ERROR]  Confirmation 94820 has created_at (2026-03-06 14:46:53) after inserted_at (2026-03-06 14:46:04). This indicates a data quality issue. Records cannot be logged before they are created.
+[PROCESSED]  trade   2542  ←→  confirmation  49354  |  NETFLIX      USD   312.05 x    15  |  trader=Mickey Mouse  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   9133  |  ASML         EUR   705.00 x    30  |  trader=Elsa Snow  broker=Lazy Panda Securities
+             ↳  Trade 9133 (ASML, EUR 705.0 x 30, trader=Elsa Snow, broker=Lazy Panda Securities) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-06 16:24:58. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Lazy Panda Securities to obtain confirmation.
+[PROCESSED]  trade   2144  ←→  confirmation  77100  |  TESLA        USD   455.56 x   100  |  trader=Simba King  broker=Big Dreams Brokers
+[PROCESSED]  trade   9711  ←→  confirmation  85752  |  APPLE        USD   191.60 x    20  |  trader=Mickey Mouse  broker=Moonshot Capital
+[SLA_BREACH ]  trade   8005  |  APPLE        USD   191.60 x    20  |  trader=Mickey Mouse  broker=Moonshot Capital
+             ↳  Trade 8005 (APPLE, USD 191.6 x 20, trader=Mickey Mouse, broker=Moonshot Capital) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-06 19:33:17. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Moonshot Capital to obtain confirmation.
+[PROCESSED]  trade   1763  ←→  confirmation  85107  |  AMAZON       USD    85.59 x   150  |  trader=Simba King  broker=Lazy Panda Securities
+[PROCESSED]  trade   1812  ←→  confirmation  20173  |  APPLE        USD   100.89 x    15  |  trader=Mickey Mouse  broker=Golden Goose Trading
+[SLA_BREACH ]  trade   6146  |  ASML         EUR   698.70 x    25  |  trader=Peter Pan  broker=Big Dreams Brokers
+             ↳  Trade 6146 (ASML, EUR 698.7 x 25, trader=Peter Pan, broker=Big Dreams Brokers) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-07 12:38:37. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Big Dreams Brokers to obtain confirmation.
+[PROCESSED]  trade   2929  ←→  confirmation  86008  |  META         USD   206.72 x   100  |  trader=Elsa Snow  broker=Moonshot Capital
+[SLA_BREACH_CONF]  confirmation  99291  |  ASML         USD   698.70 x    25  |  trader=Peter Pan  broker=Big Dreams Brokers
+             ↳  Confirmation 99291 (ASML, USD 698.7 x 25, trader=Peter Pan, broker=Big Dreams Brokers) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Peter Pan that the trade was booked.
+[PROCESSED]  trade   9858  ←→  confirmation  75100  |  ASML         EUR   179.70 x    20  |  trader=Peter Pan  broker=Big Dreams Brokers
+[SLA_BREACH ]  trade   8628  |  NVIDIA       USD   130.20 x   100  |  trader=Simba King  broker=Lazy Panda Securities
+             ↳  Trade 8628 (NVIDIA, USD 130.2 x 100, trader=Simba King, broker=Lazy Panda Securities) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-07 14:23:29. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Lazy Panda Securities to obtain confirmation.
+[SLA_BREACH_CONF]  confirmation  68411  |  NVIDIA       USD   130.20 x   101  |  trader=Simba King  broker=Lazy Panda Securities
+             ↳  Confirmation 68411 (NVIDIA, USD 130.2 x 101, trader=Simba King, broker=Lazy Panda Securities) has been pending for more than 2h without a matching internal trade. Possible causes: trader has not booked the trade yet, or the confirmation contains incorrect terms. ACTION: verify with Simba King that the trade was booked.
+[PROCESSED]  trade   6305  ←→  confirmation  49291  |  ASML         EUR   309.50 x    40  |  trader=Peter Pan  broker=Lazy Panda Securities
+[PROCESSED]  trade   8424  ←→  confirmation  47302  |  AMAZON       USD   180.00 x    40  |  trader=Donald Duck  broker=Golden Goose Trading
+[PROCESSED]  trade   7499  ←→  confirmation  97584  |  NETFLIX      USD   202.94 x    10  |  trader=Peter Pan  broker=Big Dreams Brokers
+[SLA_BREACH ]  trade   6924  |  MICROSOFT    USD   399.90 x    60  |  trader=Mickey Mouse  broker=Moonshot Capital
+             ↳  Trade 6924 (MICROSOFT, USD 399.9 x 60, trader=Mickey Mouse, broker=Moonshot Capital) has been pending for more than 2h without a matching confirmation. Last check at 2026-03-07 21:05:08. Possible causes: confirmation not yet sent by broker, data entry error, or trade not agreed. ACTION: contact Moonshot Capital to obtain confirmation.
+[PROCESSED]  trade   6924  ←→  confirmation  60566  |  MICROSOFT    USD   399.90 x    60  |  trader=Mickey Mouse  broker=Moonshot Capital
+[PROCESSED]  trade   5744  ←→  confirmation  54580  |  NVIDIA       USD   116.84 x    40  |  trader=Donald Duck  broker=Big Dreams Brokers
+
+========================================================================
+  SUMMARY
+========================================================================
+  Total results emitted : 64
+  PROCESSED             : 38
+  SLA_BREACH (trades)   : 14
+  SLA_BREACH (confs)    : 9
+  AMBIGUOUS             : 1
+  DATA_QUALITY errors   : 2
+  POST_PROCESSED updates: 0
+  UNMATCHED (trades)    : 0
+  ORPHAN confirmations  : 0
+========================================================================
+
+========================================================================
+  FINAL STATUS SUMMARY
+========================================================================
+  Period field              : triggered_at
+  Period start              : BEGINNING
+  Period end                : END
+  Audit results considered  : 64
+  Entities summarized       : 98
+  Status changes            : 4
+  Entities with changes     : 4
+  Trades with changes       : 2
+  Final outcome counts:
+  Counting note             : PROCESSED is counted as matched trade/confirmation pairs; other statuses are counted as single final outcomes. Outcome counts do not sum to Entities summarized because a processed pair contains two entities.
+    DATA_QUALITY_ERROR          : 2
+    PROCESSED                   : 38
+    SLA_BREACH                  : 12
+    SLA_BREACH_CONFIRMATION     : 8
+  Entities with status changes:
+    confirmation 19012 trade=None conf=19012 changes=1 final=SLA_BREACH_CONFIRMATION
+    confirmation 45381 trade=7101 conf=45381 changes=1 final=PROCESSED
+    trade 4078 trade=4078 conf=22267 changes=1 final=PROCESSED
+    trade 6924 trade=6924 conf=60566 changes=1 final=PROCESSED

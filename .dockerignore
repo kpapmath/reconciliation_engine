@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Output (generated at runtime — mounted as a volume)
+output/
+
+# Git
+.git/
+.gitignore
+
+# Docs only (not needed in the image)
+*.md
+description.md
+
+# macOS
+.DS_Store
+

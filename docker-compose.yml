@@ -1,0 +1,161 @@
+version: "3.9"
+
+# ── Shared environment for the reconciler ────────────────────────────────────
+x-db-env: &db-env
+  POSTGRES_HOST:     postgres
+  POSTGRES_PORT:     "5432"
+  POSTGRES_DB:       recon
+  POSTGRES_USER:     recon
+  POSTGRES_PASSWORD: recon
+
+services:
+
+  # ── PostgreSQL database ─────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: recon_postgres
+    environment:
+      POSTGRES_DB:       recon
+      POSTGRES_USER:     recon
+      POSTGRES_PASSWORD: recon
+    volumes:
+      # Data is persisted in a named volume — survives container restarts
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      # Expose locally so you can connect with psql / DBeaver / pgAdmin
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recon -d recon"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # ── Reconciliation engine (file-based mode — default) ──────────────────────
+  reconciler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: webb-traders/reconciler:latest
+    container_name: recon_engine
+
+    volumes:
+      - ./internal_trades.xlsx:/data/internal_trades.xlsx:ro
+      - ./external_confirmations.xlsx:/data/external_confirmations.xlsx:ro
+      - ./output:/app/output
+
+    environment:
+      PYTHONUNBUFFERED:      "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+    restart: "no"
+
+  # ── Reconciliation engine (PostgreSQL mode — offline) ──────────────────────
+  # Run with:  docker compose run --rm reconciler-db
+  #
+  # On first run it loads both Excel files into the DB, then reads from them.
+  # On subsequent runs the INSERT ... ON CONFLICT DO NOTHING keeps data clean.
+  reconciler-db:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: webb-traders/reconciler:latest
+    container_name: recon_engine_db
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    volumes:
+      - ./internal_trades.xlsx:/data/internal_trades.xlsx:ro
+      - ./external_confirmations.xlsx:/data/external_confirmations.xlsx:ro
+      - ./output:/app/output
+
+    environment:
+      <<: *db-env
+      PYTHONUNBUFFERED:        "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      USE_DB:                  "true"
+      MODE:                    "offline"
+      HEARTBEAT_INTERVAL:      "30"
+      HEARTBEAT_STALE:         "120"
+
+    command:
+      - "--trades"
+      - "/data/internal_trades.xlsx"
+      - "--confirmations"
+      - "/data/external_confirmations.xlsx"
+      - "--use-db"
+      - "--mode"
+      - "offline"
+
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+    restart: "no"
+
+  # ── Reconciliation engine (PostgreSQL mode — LIVE) ──────────────────────────
+  # Run with:  docker compose up reconciler-live
+  #
+  # Polls the database every POLL_INTERVAL seconds for new trades/confirmations.
+  # Runs indefinitely — stop with Ctrl-C or:  docker compose stop reconciler-live
+  reconciler-live:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: webb-traders/reconciler:latest
+    container_name: recon_engine_live
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    volumes:
+      - ./internal_trades.xlsx:/data/internal_trades.xlsx:ro
+      - ./external_confirmations.xlsx:/data/external_confirmations.xlsx:ro
+      - ./output:/app/output
+
+    environment:
+      <<: *db-env
+      PYTHONUNBUFFERED:        "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      USE_DB:                  "true"
+      MODE:                    "live"
+      POLL_INTERVAL:           "10"     # seconds between DB polls
+      HEARTBEAT_INTERVAL:      "30"     # seconds between health checks
+      HEARTBEAT_STALE:         "120"    # seconds without a ping = stale
+
+    command:
+      - "--trades"
+      - "/data/internal_trades.xlsx"
+      - "--confirmations"
+      - "/data/external_confirmations.xlsx"
+      - "--use-db"
+      - "--mode"
+      - "live"
+
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+    # Automatically restart if the engine crashes
+    restart: on-failure
+
+# ── Named volumes ──────────────────────────────────────────────────────────────
+volumes:
+  pgdata:
+    driver: local
+
+
+
